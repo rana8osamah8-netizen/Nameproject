@@ -7,6 +7,8 @@ const links = [
   ["🧴 Skin Quiz", "/quiz"],
   ["🌸 My Routine", "/routine"],
   ["🛍️ Products", "/products"],
+  ["🛒 Cart", "/cart"],
+  ["📦 My Orders", "/orders"],
   ["🤖 AI Assistant", "/assistant"],
   ["📈 My Progress", "/progress"],
   ["💬 Reviews", "/reviews"]
