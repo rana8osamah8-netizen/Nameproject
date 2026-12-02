@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { useEffect,useState } from "react";
+import SiteNav from "@/components/SiteNav";
+
+export default function Orders(){
+ const [orders,setOrders]=useState([]);const [message,setMessage]=useState("Loading your orders...");
+ useEffect(()=>{fetch("/api/orders").then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||"Please sign in to see your orders.");setOrders(result.orders||[]);setMessage(result.orders?.length?"":"You haven't placed an order yet.");}).catch(error=>setMessage(error.message));},[]);
+ return <><SiteNav/><main className="container"><header className="page-title"><div className="eyebrow">✦ Your SkinSync purchases ✦</div><h1>My Orders 📦</h1><p className="muted">See what you ordered, your delivery address, and each order's status.</p></header>{message&&<p className="notice">{message}{message.toLowerCase().includes("sign in")&&<> <Link href="/login">Login</Link> first.</>}</p>}<div className="orders-list">{orders.map(order=><article className="card order-card" key={order.id}><div className="order-card-head"><div><span className="product-tag">ORDER #{order.id.slice(0,8).toUpperCase()}</span><h2>{new Date(order.created_at).toLocaleDateString()}</h2></div><span className="order-status">{order.status}</span></div><div className="order-items">{(order.items||[]).map(item=><div className="order-item" key={item.id}><img src={item.image_url} alt={item.name}/><span>{item.name} × {item.quantity}</span><b>EGP {(Number(item.price)*item.quantity).toLocaleString("en-EG")}</b></div>)}</div><div className="order-delivery"><b>Delivery to:</b> {order.customer_name} · {order.phone}<br/>{order.city} — {order.address}{order.delivery_notes&&<><br/>Note: {order.delivery_notes}</>}</div><div className="cart-total"><span>Order total</span><b>EGP {Number(order.total).toLocaleString("en-EG")}</b></div></article>)}</div><Link className="btn light" href="/products">Continue Shopping</Link></main><footer className="footer">SkinSync © 2026 · Your skin deserves gentle care.</footer></>;
+}
