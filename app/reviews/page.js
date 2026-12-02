@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SiteNav from "@/components/SiteNav";
 
 const reviews = [
   ["Mariam A.", "Cloud Cleanser", "★★★★★", "The texture is so gentle and it makes my skin feel clean without feeling tight."],
@@ -16,14 +17,7 @@ export default function Reviews() {
 
   return (
     <>
-      <nav className="nav">
-        <Link className="logo" href="/">Skin<span>Sync</span></Link>
-        <div className="links">
-          <Link href="/products">Shop</Link>
-          <Link href="/quiz">Skin Quiz</Link>
-          <Link href="/">Home</Link>
-        </div>
-      </nav>
+      <SiteNav/>
 
       <main className="container">
         <header className="page-title">
