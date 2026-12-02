@@ -130,3 +130,30 @@ body{background:radial-gradient(ellipse at 8% 8%,#fde6ee 0,transparent 28%),radi
 .product-type{font-size:10px;color:#9b7c89;text-align:right}
 .product-disclaimer{text-align:center;color:#9b7c89;font-size:12px;margin:30px auto 55px;max-width:760px;line-height:1.7}
 @media(max-width:760px){.hero-photo.face-photo{height:360px}.hero-trust{gap:10px}.quiz-submit{position:static}}
+
+/* Product category storefront and premium beauty imagery */
+.products-hero{padding-bottom:22px}
+.products-total{margin-top:15px;color:#a36d83;font-size:12px;font-weight:700;letter-spacing:.4px}
+.category-toolbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto 35px}
+.category-chip{display:flex;align-items:center;gap:7px;padding:11px 16px;border:1px solid #f0dce5;border-radius:999px;background:#fffaff;color:#80596b;box-shadow:none;font-size:13px;font-weight:700;transition:.2s}
+.category-chip span{background:#f8e9ef;color:#a45d78;padding:3px 7px;border-radius:999px;font-size:10px}
+.category-chip:hover,.category-chip.active{background:linear-gradient(120deg,#e99aad,#bd7bad);color:#fff;border-color:transparent;box-shadow:0 8px 20px #c96f9126;transform:translateY(-2px)}
+.category-chip.active span{background:#ffffff35;color:white}
+.product-results-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 17px}
+.product-results-heading h2{font:700 25px 'Playfair Display';color:#5b4050;margin:0}
+.product-results-heading>span{font-size:12px;color:#9b7c89}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.product-card{padding:0;overflow:hidden;background:#fffdfd;border:1px solid #f2dfe7;border-radius:22px;transition:transform .22s,box-shadow .22s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #9f5d791c}
+.product-photo-wrap{height:230px;position:relative;overflow:hidden;background:linear-gradient(140deg,#fce9ef,#f4e6f4)}
+.product-photo{width:100%;height:100%;object-fit:cover;transition:transform .4s;mix-blend-mode:multiply}
+.product-card:hover .product-photo{transform:scale(1.06)}
+.product-category-icon{position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:14px;background:#fffaf3eF;display:grid;place-items:center;font-size:19px;box-shadow:0 5px 16px #82556a16}
+.product-brand-mark{position:absolute;right:13px;bottom:13px;padding:7px 10px;border-radius:999px;background:#fffaf2eF;color:#a64f70;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.product-info{padding:19px 20px 21px}
+.product-info h2{font:700 21px 'Playfair Display';color:#5b4050;margin:8px 0}
+.product-info p{font-size:13px;min-height:45px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid #f3e3e9}
+.product-bottom .price{font-size:18px;color:#a64f70}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.product-grid{grid-template-columns:1fr}.product-photo-wrap{height:250px}.category-toolbar{justify-content:flex-start}.category-chip{padding:10px 12px}.product-results-heading h2{font-size:21px}}
