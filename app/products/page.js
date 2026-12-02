@@ -1,19 +1,35 @@
 "use client";
-import Link from "next/link";
-import { useEffect,useState } from "react";
+import { useEffect,useMemo,useState } from "react";
 import SiteNav from "@/components/SiteNav";
 
-const productDetails={
- "Cloud Cleanser":{emoji:"🫧",tag:"DAILY CLEANSER",note:"A gentle everyday cleanse."},
- "Dew Drop Serum":{emoji:"💧",tag:"HYDRATING SERUM",note:"A lightweight hydration boost."},
- "Soft Shield SPF 50":{emoji:"☀️",tag:"DAILY SUN CARE",note:"Your daily sun-care essential."},
- "Calm Cloud Moisturizer":{emoji:"☁️",tag:"DAILY MOISTURIZER",note:"Comfort and moisture for skin."},
- "Petal Glow Toner":{emoji:"🌷",tag:"GLOW TONER",note:"A fresh-feeling step after cleansing."},
- "Night Bloom Cream":{emoji:"🌙",tag:"NIGHT CREAM",note:"A comforting final evening step."}
+const categories=["All","Cleanser","Moisturizer","Serum","Sunscreen","Toner"];
+const fallbackImages={
+ Cleanser:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+ Moisturizer:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85",
+ Serum:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+ Sunscreen:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85",
+ Toner:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85"
 };
-function ProductVisual({product}){const details=productDetails[product.name]||{emoji:"🌸",tag:"SKINSYNC CARE"};return <div className="product-visual"><span className="product-orbit orbit-one"/><span className="product-orbit orbit-two"/><div className="product-bottle"><span>{details.emoji}</span><b>SkinSync</b><small>{details.tag}</small></div><span className="product-sparkle">✦</span></div>;}
+const icons={Cleanser:"🫧",Moisturizer:"☁️",Serum:"💧",Sunscreen:"☀️",Toner:"🌷"};
+function ProductCard({product}){
+ const category=categories.includes(product.category)?product.category:"Moisturizer";
+ const image=product.image_url||fallbackImages[category]||fallbackImages.Moisturizer;
+ return <article className="card product-card">
+  <div className="product-photo-wrap"><img className="product-photo" src={image} alt={product.name} loading="lazy"/><span className="product-category-icon">{icons[category]}</span><span className="product-brand-mark">SKINSYNC</span></div>
+  <div className="product-info"><span className="product-tag">{category.toUpperCase()}</span><h2>{product.name}</h2><p className="muted">{product.description}</p><div className="product-bottom"><strong className="price">EGP {Number(product.price||0).toLocaleString("en-EG")}</strong><span className="product-type">{product.skin_type==="all"?"All skin types":(product.skin_type||"SkinSync care")}</span></div></div>
+ </article>;
+}
 export default function Products(){
- const [items,setItems]=useState([]);const [message,setMessage]=useState("Loading the SkinSync collection...");
+ const [items,setItems]=useState([]);const [category,setCategory]=useState("All");const [message,setMessage]=useState("Loading the SkinSync collection...");
  useEffect(()=>{fetch("/api/products").then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not load products.");setItems(result.products||[]);setMessage(result.products?.length?"":"No products have been added yet.");}).catch(error=>setMessage(error.message));},[]);
- return <><SiteNav/><main className="container products-page"><header className="page-title"><div className="eyebrow">✦ Made for your everyday glow ✦</div><h1>The SkinSync collection</h1><p className="muted">Meet your new skincare favourites. Thoughtful essentials with clear, simple pricing.</p><div className="collection-pill">🌸 SKINCARE, IN SYNC WITH YOU</div></header>{message&&<p className="notice">{message}</p>}<div className="grid product-grid">{items.map(p=>{const details=productDetails[p.name]||{};return <article className="card product-card" key={p.id}><ProductVisual product={p}/><div className="product-info"><span className="product-tag">{details.tag||p.category||"SKINSYNC ESSENTIAL"}</span><h2>{p.name}</h2><p className="muted">{p.description||details.note}</p><div className="product-bottom"><strong className="price">EGP {Number(p.price||0).toLocaleString("en-EG")}</strong><span className="product-type">{p.skin_type==="all"?"All skin types":(p.skin_type||"For your routine")}</span></div></div></article>;})}</div><p className="product-disclaimer">Product prices are displayed in Egyptian Pounds (EGP). Choose products according to your skin's needs and patch test new formulas first.</p></main><footer className="footer">SkinSync © 2026 · Your skin deserves gentle care.</footer></>;
+ const visible=useMemo(()=>category==="All"?items:items.filter(p=>p.category?.toLowerCase()===category.toLowerCase()),[items,category]);
+ const counts=useMemo(()=>Object.fromEntries(categories.map(c=>[c,c==="All"?items.length:items.filter(p=>p.category?.toLowerCase()===c.toLowerCase()).length])),[items]);
+ return <><SiteNav/><main className="container products-page">
+  <header className="page-title products-hero"><div className="eyebrow">✦ Made for your everyday glow ✦</div><h1>The SkinSync collection</h1><p className="muted">Find your new skincare favourites. Explore gentle essentials for every step of your routine.</p><div className="collection-pill">🌸 SKINCARE, IN SYNC WITH YOU</div><div className="products-total">A little something for every skin day · {items.length} essentials</div></header>
+  <div className="category-toolbar" aria-label="Filter products by category">{categories.map(c=><button type="button" key={c} onClick={()=>setCategory(c)} className={category===c?"category-chip active":"category-chip"}>{c==="All"?"✨":icons[c]} {c} <span>{counts[c]||0}</span></button>)}</div>
+  {message&&<p className="notice">{message}</p>}
+  <div className="product-results-heading"><h2>{category==="All"?"All SkinSync products":category+" collection"}</h2><span>{visible.length} products</span></div>
+  <div className="grid product-grid">{visible.map(p=><ProductCard key={p.id} product={p}/>)}</div>
+  <p className="product-disclaimer">All prices are shown in Egyptian Pounds (EGP). Choose products according to your skin's needs and patch test new formulas first.</p>
+ </main><footer className="footer">SkinSync © 2026 · Your skin deserves gentle care.</footer></>;
 }
