@@ -157,3 +157,9 @@ body{background:radial-gradient(ellipse at 8% 8%,#fde6ee 0,transparent 28%),radi
 .product-bottom .price{font-size:18px;color:#a64f70}
 @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.product-grid{grid-template-columns:1fr}.product-photo-wrap{height:250px}.category-toolbar{justify-content:flex-start}.category-chip{padding:10px 12px}.product-results-heading h2{font-size:21px}}
+
+/* User-provided SkinSync brand photography */
+.branded-products-showcase{max-width:900px;margin:24px auto 10px;border:7px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 38px #a64f7018}
+.branded-products-showcase img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover}
+.product-brand-mark{background:#fffaf2ed;color:#a64f70;border:1px solid #f1d6e1;box-shadow:0 5px 16px #82556a18}
+@media(max-width:600px){.branded-products-showcase{margin:20px 0 8px;border-width:4px;border-radius:17px}}
