@@ -58,7 +58,7 @@ body{background:linear-gradient(180deg,#fcf8f4 0%,#fbf4ef 100%);color:var(--ink)
 .chat-compose{display:flex;gap:10px;padding:16px 20px;border-top:1px solid #f1e5e0;background:#fffaf7}
 .chat-compose input{flex:1;min-width:0;border:1px solid #eadbd5;border-radius:999px;padding:13px 17px;background:white;outline-color:#d99aa4}
 .chat-compose button{padding:12px 20px}.assistant-note{font-size:11px;color:var(--muted);padding:0 22px 18px;margin:0}
-.progress-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 auto 25px}
+.progress-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 auto 25px}
 .progress-stat{background:#fffefd;border:1px solid #efdfd9;border-radius:20px;padding:25px;text-align:center;box-shadow:0 8px 24px #76534a0a}
 .progress-stat>span{display:block;font-size:23px}.progress-stat strong{display:block;font:700 38px 'Playfair Display';color:var(--deep);margin:5px}.progress-stat small{color:var(--muted)}
 .progress-history{margin-bottom:35px;padding:28px}
@@ -73,4 +73,5 @@ body{background:linear-gradient(180deg,#fcf8f4 0%,#fbf4ef 100%);color:var(--ink)
 .routine-step span:last-child{line-height:1.55}
 .card{box-shadow:0 8px 25px #6f4b400b}
 @media(max-width:900px){.nav{align-items:flex-start;flex-direction:column}.links{width:100%;overflow-x:auto;padding-bottom:4px}.home-hero{gap:30px}.hero-photo{height:400px}}
+@media(max-width:900px){.progress-summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.home-hero{grid-template-columns:1fr;padding:38px 0}.hero-photo{height:350px}.social-links{grid-template-columns:1fr;max-width:420px}.quiz-options{grid-template-columns:1fr}.quiz-question{padding:22px 18px}.quiz-submit{align-items:stretch;flex-direction:column}.quiz-submit button{width:100%}.progress-summary{grid-template-columns:1fr}.history-heading{align-items:flex-start;flex-direction:column}.auth-card{padding:28px 22px}.chatbox{height:420px;padding:15px}.chat-line{max-width:96%}.chat-compose{padding:12px}.chat-compose button{padding:11px 15px}.section h2,.social-section h2{font-size:29px}}
