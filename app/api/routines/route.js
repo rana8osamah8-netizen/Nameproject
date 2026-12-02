@@ -6,8 +6,8 @@ export async function GET() {
   const user = await getSession();
   if (!user) return NextResponse.json({ error: "Please sign in to view saved routines." }, { status: 401 });
   const { data, error } = await getSupabaseAdmin().from("skinsync_routines")
-    .select("id,routine_name,routine_type,time_of_day,routine_steps,created_at")
-    .eq("user_id", user.id).order("created_at", { ascending: false });
+    .select("id,quiz_result_id,routine_name,routine_type,time_of_day,routine_steps,created_at")
+    .eq("user_id", user.id).order("created_at", { ascending: false }).limit(2);
   if (error) return NextResponse.json({ error: "Could not load routines." }, { status: 500 });
   return NextResponse.json({ routines: data || [] });
 }
@@ -21,7 +21,8 @@ export async function POST(request) {
       return NextResponse.json({ error: "Invalid routine details." }, { status: 400 });
     }
     const { data, error } = await getSupabaseAdmin().from("skinsync_routines").insert({
-      user_id: user.id, routine_name: String(body.routine_name || "My skincare routine"),
+      user_id: user.id, quiz_result_id: body.quiz_result_id || null,
+      routine_name: String(body.routine_name || "My skincare routine"),
       routine_type: String(body.routine_type || "daily"), time_of_day: body.time_of_day,
       routine_steps: body.routine_steps
     }).select().single();
