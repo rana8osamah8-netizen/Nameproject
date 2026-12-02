@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import SiteNav from "@/components/SiteNav";
 
 const reviews = [
@@ -11,51 +11,56 @@ const reviews = [
 ];
 
 export default function Reviews() {
-  function handleReviewSubmit() {
-    window.alert("Thanks! Review submission is a demo in this version.");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleReviewSubmit(event) {
+    event.preventDefault();
+    setSubmitted(true);
+    event.currentTarget.reset();
   }
 
   return (
     <>
-      <SiteNav/>
-
+      <SiteNav />
       <main className="container">
         <header className="page-title">
           <div className="eyebrow">Kind words from our community</div>
-          <h1>Real routines, happy reviews</h1>
-          <p className="muted">A little feedback from people exploring their skincare journey.</p>
+          <h1>Customer Reviews</h1>
+          <p className="muted">Honest feedback and little skincare wins from the SkinSync community.</p>
         </header>
 
-        <div className="grid">
+        <section className="grid" aria-label="Customer testimonials">
           {reviews.map((review) => (
             <article className="card" key={review[0]}>
-              <div className="stars">{review[2]}</div>
+              <div className="stars" aria-label={review[2].length + " out of 5 stars"}>{review[2]}</div>
               <h3>{review[0]}</h3>
               <p className="muted">{review[1]}</p>
               <p className="review">“{review[3]}”</p>
             </article>
           ))}
-        </div>
+        </section>
 
-        <div className="form-card">
+        <section className="form-card">
+          <div className="eyebrow">Your voice matters</div>
           <h2>Share your experience</h2>
-          <p className="muted">This is a front-end demo form. Reviews are not saved to a database yet.</p>
-          <form onSubmit={(event) => { event.preventDefault(); handleReviewSubmit(); }}>
+          <p className="muted">Tell us about a product or your SkinSync skincare journey.</p>
+          <form onSubmit={handleReviewSubmit}>
             <div className="field">
               <label htmlFor="review-name">Your name</label>
-              <input id="review-name" name="name" placeholder="Name" />
+              <input id="review-name" name="name" placeholder="Name" required />
             </div>
             <div className="field">
-              <label htmlFor="review-product">Product or brand</label>
-              <input id="review-product" name="product" placeholder="What did you try?" />
+              <label htmlFor="review-product">Product</label>
+              <input id="review-product" name="product" placeholder="What did you try?" required />
             </div>
             <div className="field">
               <label htmlFor="review-text">Your review</label>
-              <textarea id="review-text" name="review" placeholder="Tell us what you think..." />
+              <textarea id="review-text" name="review" placeholder="Tell us what you think..." required />
             </div>
             <button type="submit">Submit review</button>
+            {submitted && <p className="notice" role="status">Thank you for sharing your experience! This demo form does not publish reviews to the website yet.</p>}
           </form>
-        </div>
+        </section>
       </main>
     </>
   );
