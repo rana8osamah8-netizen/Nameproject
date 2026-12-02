@@ -6,9 +6,9 @@ const links = [
   ["✨ Create Account", "/create-account"],
   ["🧴 Skin Quiz", "/quiz"],
   ["🌸 My Routine", "/routine"],
+  ["🛍️ Products", "/products"],
   ["🤖 AI Assistant", "/assistant"],
   ["📈 My Progress", "/progress"],
-  ["🛍️ Products", "/products"],
   ["💬 Reviews", "/reviews"]
 ];
 
