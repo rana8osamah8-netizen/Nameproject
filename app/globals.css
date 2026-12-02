@@ -75,3 +75,58 @@ body{background:linear-gradient(180deg,#fcf8f4 0%,#fbf4ef 100%);color:var(--ink)
 @media(max-width:900px){.nav{align-items:flex-start;flex-direction:column}.links{width:100%;overflow-x:auto;padding-bottom:4px}.home-hero{gap:30px}.hero-photo{height:400px}}
 @media(max-width:900px){.progress-summary{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.home-hero{grid-template-columns:1fr;padding:38px 0}.hero-photo{height:350px}.social-links{grid-template-columns:1fr;max-width:420px}.quiz-options{grid-template-columns:1fr}.quiz-question{padding:22px 18px}.quiz-submit{align-items:stretch;flex-direction:column}.quiz-submit button{width:100%}.progress-summary{grid-template-columns:1fr}.history-heading{align-items:flex-start;flex-direction:column}.auth-card{padding:28px 22px}.chatbox{height:420px;padding:15px}.chat-line{max-width:96%}.chat-compose{padding:12px}.chat-compose button{padding:11px 15px}.section h2,.social-section h2{font-size:29px}}
+
+
+/* Creative pink AI skincare studio refresh */
+:root{--pink:#ed9eaf;--deep:#a64f70;--cream:#fff7fa;--beige:#f5e5e8;--ink:#49323e;--muted:#907986;--white:#fffefe}
+body{background:radial-gradient(ellipse at 8% 8%,#fde6ee 0,transparent 28%),radial-gradient(ellipse at 92% 22%,#f6e8f4 0,transparent 25%),#fff8fa}
+.nav{background:#fffaffdf;border-bottom:1px solid #f4dce5;box-shadow:0 8px 28px #a64f7010}
+.logo{position:relative;line-height:1.05}.logo small{display:block;font:700 8px 'DM Sans',sans-serif;letter-spacing:2px;color:#bd8297;margin-top:5px}
+.links a{padding:9px 11px;border-radius:999px;transition:.2s}.links a:hover{background:#fce8ef;color:#a64f70}
+.btn,button{background:linear-gradient(135deg,#e99aad,#c96f91);box-shadow:0 8px 18px #c96f9126}.btn:hover,button:hover{background:linear-gradient(135deg,#cf7892,#a64f70)}
+.btn.light{background:#fff0f4;color:#a64f70;border:1px solid #f2d5df;box-shadow:none}
+.hero.home-hero{padding-top:65px;padding-bottom:75px}
+.hero-copy h1{letter-spacing:-1.8px}.gradient-text{background:linear-gradient(100deg,#c66e8d,#9a659e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{font-size:17px;max-width:510px}
+.hero-photo.face-photo{height:490px;min-height:0;border-radius:46% 46% 30px 30px;border:8px solid #fff;box-shadow:0 25px 65px #a64f7025;background:#f6dce5}
+.face-photo img{object-position:center 28%;filter:saturate(.94)}
+.photo-note{background:#fffaf2ed;box-shadow:0 8px 25px #75435618;font-size:18px}
+.photo-sticker{position:absolute;right:15px;top:22px;background:#fff7f9ed;color:#a64f70;border:1px solid #f4dce5;border-radius:999px;padding:11px 15px;font-size:10px;letter-spacing:1.3px;font-weight:700;box-shadow:0 8px 22px #a64f7018}
+.hero-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#a36d83;font-size:12px;font-weight:700}
+.social-section{border-color:#f2dce5;background:#fffaff8a}
+.social-links a{border-color:#f4dce5;box-shadow:0 10px 30px #a64f700d}
+.social-icon{background:linear-gradient(135deg,#fce7ee,#f4e7f8);color:#a64f70}
+.card{border:1px solid #f3dfe7;box-shadow:0 12px 32px #9f5d7910}
+.home-feature{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.home-feature:hover{transform:translateY(-5px);box-shadow:0 18px 36px #9f5d791b}
+.feature-number{color:#d58ba3}
+.page-title h1{color:#593e4b;letter-spacing:-.7px}
+.quiz-intro{padding-bottom:20px}
+.quiz-progress{height:8px;max-width:430px;margin:20px auto 8px;border-radius:99px;background:#f5e3e9;overflow:hidden}
+.quiz-progress span{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#ed9eaf,#b77bb2);transition:width .25s}
+.quiz-question{border-color:#f2dce5;box-shadow:0 12px 30px #a64f700c;position:relative;overflow:hidden}
+.quiz-question:before{content:"✦";position:absolute;right:23px;top:16px;color:#f1c4d2;font-size:26px}
+.quiz-question h2{color:#5c4050}
+.quiz-option{background:#fff8fa;border-color:#f2dfe6}
+.quiz-option:hover,.quiz-option.selected{background:#fceaf0;border-color:#e49aaf;color:#9f5270}
+.quiz-submit{position:sticky;bottom:12px;background:#fffaffed;border:1px solid #f3dce5;border-radius:20px;padding:17px 20px;backdrop-filter:blur(14px);box-shadow:0 10px 30px #9f5d7917;z-index:2}
+.quiz-submit button{background:linear-gradient(110deg,#ed9eaf,#bd7bad)}
+.collection-pill{display:inline-block;margin-top:13px;padding:9px 15px;border:1px solid #f1d8e2;background:#fff4f7;border-radius:999px;color:#a45d78;font-size:10px;font-weight:700;letter-spacing:1.4px}
+.product-grid{align-items:stretch}
+.product-card{padding:0;overflow:hidden;transition:transform .22s,box-shadow .22s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #9f5d791c}
+.product-visual{height:235px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 0 5%,transparent 6%),linear-gradient(145deg,#fce9ef,#f3e6f4 55%,#f8e9e2)}
+.product-orbit{position:absolute;border:1px solid #dca2b8;border-radius:50%;opacity:.55}
+.orbit-one{width:180px;height:180px}.orbit-two{width:225px;height:225px;border-style:dashed;transform:rotate(25deg)}
+.product-bottle{width:100px;height:145px;border-radius:24px 24px 30px 30px;background:linear-gradient(100deg,#fff,#f5dce4 65%,#e9c5d3);box-shadow:0 18px 26px #82556a35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;z-index:1;color:#99536f;border:1px solid #fff}
+.product-bottle:before{content:"";position:absolute;width:39px;height:23px;top:-19px;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#d9a6b5,#b87991)}
+.product-bottle>span{font-size:25px}.product-bottle b{font:700 15px 'Playfair Display'}.product-bottle small{font-size:7px;letter-spacing:1px;text-align:center;max-width:80px}
+.product-sparkle{position:absolute;right:23%;top:25%;font-size:23px;color:#c17b9a}
+.product-info{padding:20px 21px 22px}
+.product-tag{font-size:9px;letter-spacing:1.5px;color:#b16b86;font-weight:700}
+.product-info h2{font:700 23px 'Playfair Display';color:#5b4050;margin:8px 0}
+.product-info p{font-size:13px;min-height:42px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:17px;padding-top:14px;border-top:1px solid #f3e3e9}
+.product-bottom .price{font-size:18px;color:#a64f70}
+.product-type{font-size:10px;color:#9b7c89;text-align:right}
+.product-disclaimer{text-align:center;color:#9b7c89;font-size:12px;margin:30px auto 55px;max-width:760px;line-height:1.7}
+@media(max-width:760px){.hero-photo.face-photo{height:360px}.hero-trust{gap:10px}.quiz-submit{position:static}}
