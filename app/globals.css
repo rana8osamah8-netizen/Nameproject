@@ -210,3 +210,5 @@ body{background:radial-gradient(ellipse at 8% 8%,#fde6ee 0,transparent 28%),radi
 .order-item b{font-size:13px;color:#a64f70}
 .order-delivery{font-size:13px;line-height:1.8;color:#816b77;padding:15px 0}
 @media(max-width:760px){.routine-grid,.checkout-layout{grid-template-columns:1fr}.cart-line{align-items:flex-start}.cart-line>img{width:62px;height:62px}.cart-line> b{font-size:12px}.order-card{padding:17px}}
+
+.product-photo-branded{background-repeat:no-repeat;background-color:#f9dce5;mix-blend-mode:normal;background-size:300% 200%;transition:transform .4s;}
