@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function ResetPassword() {
+function ResetPasswordForm() {
  const params=useSearchParams();
  const token=params.get("token")||"";
  const [password,setPassword]=useState("");
@@ -25,4 +25,9 @@ export default function ResetPassword() {
   finally{setBusy(false);}
  }
  return <main className="container auth-entry"><header className="page-title"><Link className="logo" href="/">Skin<span>Sync</span><small>AI SKINCARE STUDIO</small></Link><div className="eyebrow">Account recovery</div><h1>Create a new password</h1><p className="muted">Choose a new password for your account.</p></header><section className="form-card auth-card"><div className="auth-mark">S</div>{done?<><p className="notice">Your password has been updated.</p><p className="auth-switch"><Link href="/login">Continue to Login</Link></p></>:<form onSubmit={submit}><div className="field"><label htmlFor="password">New password</label><input id="password" type="password" value={password} onChange={e=>setPassword(e.target.value)} minLength={8} required/></div><div className="field"><label htmlFor="confirm">Confirm new password</label><input id="confirm" type="password" value={confirm} onChange={e=>setConfirm(e.target.value)} minLength={8} required/></div>{error&&<p className="notice" role="alert">{error}</p>}<button className="auth-submit" type="submit" disabled={busy||!token}>{busy?"Updating...":"Update password"}</button>{!token&&<p className="notice">This link is missing or invalid. Request a new one.</p>}</form>}</section></main>;
+}
+
+
+export default function ResetPassword() {
+ return <Suspense fallback={<main className="container auth-entry"><p className="muted">Loading password reset...</p></main>}><ResetPasswordForm /></Suspense>;
 }
